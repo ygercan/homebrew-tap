@@ -7,10 +7,21 @@ cask "macfold" do
   desc "Lid-angle driven real-time Gaussian blur and display dimmer for Apple Silicon"
   homepage "https://github.com/ygercan/MacFold"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   depends_on macos: ">= :ventura"
   depends_on arch: :arm64
 
   app "MacFold.app"
+
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/MacFold.app"],
+        must_succeed: false
+  end
 
   zap trash: [
     "~/Library/Preferences/com.ygercan.macfold.plist",
