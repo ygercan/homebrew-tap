@@ -39,7 +39,7 @@ Bu manifesto, her yeni `Mac*` uygulamasında aynı görsel kaliteyi, yerli (*nat
 
 - **Sürekli (*Continuous*) Köşe Standardı:** Dairesel (`circular`) köşe yerine Apple donanım ve pencere geometrisine uyumlu **continuous / squircle** (`style: .continuous`) köşe eğrisi kullanılır.
 - **Eşmerkezli (*Concentric*) Geometri:**
-  - `macOS 26+`: `ConcentricRectangle` ve `.rect(cornerRadius: .containerConcentric)` tercih edilir; iç köşe yarıçapı dış kapsayıcıya göre sistem tarafından otomatik hizalanır.
+  - `macOS 26+`: `ConcentricRectangle` ve `.rect(corners: .concentric)` tercih edilir; iç köşe yarıçapı dış kapsayıcıya göre sistem tarafından otomatik hizalanır.
   - `macOS 15` fallback kuralı: `innerRadius = max(8, outerRadius - padding)` (iç kartlarda `10–12pt .continuous`, birincil butonlarda ve durum rozetlerinde `Capsule` veya kapsayıcıyla eşmerkezli `.continuous`).
 - **Yasak:** Keskin dikdörtgen kutular ve birbiriyle ilgisiz `6pt` / `8pt` sabit köşe yarıçapları.
 

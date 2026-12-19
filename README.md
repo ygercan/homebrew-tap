@@ -6,8 +6,8 @@ Aynı tasarım, kod ve paketleme standardını paylaşan açık kaynak macOS ara
 
 | Uygulama | Açıklama | Uyumluluk | Kurulum |
 |---|---|---|---|
-| **[MacCleanLock](https://github.com/ygercan/MacCleanLock)** | Ekran ve klavye temizliği sırasında klavye, medya tuşları, trackpad ve mouse'u geçici olarak kilitleyen menü çubuğu aracı | macOS 13+ · Universal (`arm64` / `x86_64`) | `brew install --cask ygercan/tap/maccleanlock` |
-| **[MacFold](https://github.com/ygercan/MacFold)** | MacBook kapak açısına göre gerçek zamanlı Gaussian blur ve ekran karartma aracı | macOS 13+ · Apple Silicon (`arm64`) | `brew install --cask ygercan/tap/macfold` |
+| **[MacCleanLock](https://github.com/ygercan/MacCleanLock)** | Ekran ve klavye temizliği sırasında klavye, medya tuşları, trackpad ve mouse'u geçici olarak kilitleyen menü çubuğu aracı | macOS 15+ · Universal (`arm64` / `x86_64`) | `brew install --cask ygercan/tap/maccleanlock` |
+| **[MacFold](https://github.com/ygercan/MacFold)** | MacBook kapak açısına göre gerçek zamanlı Gaussian blur ve ekran karartma aracı | macOS 15+ · Apple Silicon (`arm64`) | `brew install --cask ygercan/tap/macfold` |
 
 ## Hızlı Başlangıç
 

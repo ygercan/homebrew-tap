@@ -1,6 +1,6 @@
 cask "maccleanlock" do
-  version "1.0.1"
-  sha256 "42cc3a47fd2e04c4940d8aec3cf501476b13dcd4042f03e9ac9ae3b377c879a5"
+  version "1.1.0"
+  sha256 "298c2e9e1ec71a4d5f35fb4e3e72d5a01d5e20612d34798a5597f6752897dea7"
 
   url "https://github.com/ygercan/MacCleanLock/releases/download/v#{version}/MacCleanLock-v#{version}.zip"
   name "MacCleanLock"
@@ -12,7 +12,7 @@ cask "maccleanlock" do
     strategy :github_latest
   end
 
-  depends_on macos: :ventura
+  depends_on macos: :sequoia
 
   app "MacCleanLock.app"
 
