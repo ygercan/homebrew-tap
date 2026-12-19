@@ -1,6 +1,6 @@
 cask "maccleanlock" do
-  version "1.0.0"
-  sha256 "da3adc25b996d58cc6b8b060a02307f9b47525cede1947cc5059e46a81668ab0"
+  version "1.0.1"
+  sha256 "42cc3a47fd2e04c4940d8aec3cf501476b13dcd4042f03e9ac9ae3b377c879a5"
 
   url "https://github.com/ygercan/MacCleanLock/releases/download/v#{version}/MacCleanLock-v#{version}.zip"
   name "MacCleanLock"
