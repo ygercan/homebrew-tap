@@ -1,6 +1,6 @@
 # ygercan `Mac*` Araçları — Ortak Tasarım, Kod ve Dağıtım Manifestosu
 
-> **Sürüm:** v1.0 *(Kesinleşti — 2026-12-19)*
+> **Sürüm:** v1.1 *(Güncellendi — 2026-12-19)*
 >
 > **Kapsam:** `MacCleanLock`, `MacFold` ve gelecekte geliştirilecek tüm `Mac*` macOS yardımcı araçları.
 
@@ -65,7 +65,17 @@ Bu manifesto, her yeni `Mac*` uygulamasında aynı görsel kaliteyi, yerli (*nat
 - **Yardımcı / arka plan araçları:** Menü çubuğu odaklı çalışır (`LSUIElement = true`, Dock'u meşgul etmez). Ayarlar ve İzin Rehberi pencereleri açıldığında tekil (`singleton`) olarak öne gelir (`NSApp.activate`), kapandığında uygulama arka planda sessizce devam eder.
 - **Kapsamlı / çok pencereli çalışma alanı araçları:** Standart macOS uygulaması olarak Dock'ta görünür ve standart pencere yaşam döngüsünü izler.
 
-### 2.4 Klavye Kısayolları ve Erişilebilirlik
+### 2.4 Ayarlar Penceresi Mimarisi *(Sidebar Standardı)*
+- **Sol Sidebar + Sağ Detay Düzeni (`NavigationSplitView`):** Üstte sekme (`TabView`) veya uzun tek sütun `Form` yerine, macOS Sistem Ayarları mantığında **solda tıklanabilir kategori listesi + sağda seçili kategorinin ayarları** kullanılır.
+- **Liquid Glass Katman Uyumu:** Sol yan panel (`~180–210pt`, tek renkli `SF Symbol` + kısa İngilizce kategori adı, gizlenebilir sidebar düğmesi kaldırılmış temiz sabit görünüm) kontrol/navigasyon katmanı olarak `macOS 26+`'da otomatik yüzen Liquid Glass materyali alır; sağ detay alanı `.formStyle(.grouped)` ile sade içerik katmanında kalır (cam üstüne cam yığılmaz).
+- **Standart Kategori Sırası (yalnızca uygulamanın gerektirdikleri eklenir):**
+  1. `General` (genel aç/kapa, `Launch at Login`, menü çubuğu görünüm tercihleri)
+  2. Araca özel işlev kategorileri (`1–3` başlık; ör. `Unlock & Shortcuts`, `Blur & Dimming`, `Sound & Profiles`)
+  3. `Permissions` (yalnızca TCC/sistem izni gerektiren araçlarda; canlı durum + Sistem Ayarları linki + *"Just updated?"* notu)
+  4. `Updates & Privacy` (sürüm bilgisi, manuel *"Check for Updates…"*, varsayılan kapalı haftalık otomatik kontrol, sıfır telemetri özeti ve Releases linki)
+- **Kapsam & Pencere Davranışı:** 2+ mantıksal ayar başlığı bulunan tüm araçlarda sol sidebar zorunludur; rahat okunur tekil (`singleton`) pencere boyutu (`~620–680 × 440–500pt`), `⌘,` ile açılır ve Light / Dark / Clear / Tinted temalarına tam uyum sağlar.
+
+### 2.5 Klavye Kısayolları ve Erişilebilirlik
 - Standart macOS kısayolları: `⌘,` (Settings), `⌘Q` (Quit), `Esc` (iptal / kapat).
 - Özelleştirilebilir global kısayollar: yanlış tetiklemeyi önlemek için en az **2 modifier + 1 ana tuş** kuralı.
 - Tam klavye navigasyonu ve `accessibilityLabel` desteği.
@@ -82,7 +92,7 @@ Bu manifesto, her yeni `Mac*` uygulamasında aynı görsel kaliteyi, yerli (*nat
 
 ### 3.2 Ortak Kod Paylaşım Stratejisi *(Aşamalı)*
 - Şimdilik **şablon (template)** yaklaşımıyla başlanır; her yeni araç standart şablondan kopyalanarak bağımsız gelişir.
-- Aktif `Mac*` aracı sayısı **3+** olduğunda tekrar eden bileşenler (`GitHubUpdateChecker`, Liquid Glass / Concentric yardımcıları, `LaunchAtLoginService`, izin rehberi vb.) ortak **`ygercan/MacKit`** Swift Package paketine çıkarılır.
+- Aktif `Mac*` aracı sayısı **3+** olduğunda tekrar eden bileşenler (`GitHubUpdateChecker`, Liquid Glass / Concentric yardımcıları, `LaunchAtLoginService`, izin rehberi, ortak sidebar ayar çerçevesi / `SettingsSidebarLayout` vb.) ortak Swift Package paketine çıkarılır *(nihai dış marka seçilene kadar geçici çalışma adı: `ygercan/MacKit`)*.
 
 ### 3.3 Bağımlılık Politikası
 - **Apple SDK öncelikli (sıfır 3. parti bağımlılık hedefi):** `SwiftUI`, `AppKit`, `CoreGraphics`, `IOKit`, `ServiceManagement`, `Observation` önceliklidir; harici paket yalnızca somut gerekçeyle eklenir.
@@ -151,6 +161,7 @@ Bu manifesto, her yeni `Mac*` uygulamasında aynı görsel kaliteyi, yerli (*nat
 
 ### 6.3 Merkezi Vitrin ve Kalıcılık
 - Tüm araçlar `ygercan/homebrew-tap` katalog tablosunda aynı formatta listelenir.
+- Her araç bağımsız bir uygulama olarak kalır; **3–4+ olgun araç** ve **Apple Developer ID + notarization** sağlandığında isteğe bağlı, ücretsiz bir **merkezi katalog / Hub uygulaması** (abonelik zorunluluğu olmadan ücretsiz ve tek seferlik ücretli araçları destekleyen) devreye alınabilir. **`"MacKit"`** adı piyasadaki mevcut çakışmalar nedeniyle yalnızca geçici çalışma adı olarak kullanılır; nihai çatı marka daha sonraki bir aşamada belirlenecektir.
 - Bu manifesto hem `ygercan/homebrew-tap/MANIFESTO.md` dosyasında hem de **`ygercan-mac-standards`** kişisel Antigravity skill'inde yaşar.
 
 ---
@@ -166,7 +177,7 @@ Bu manifesto, her yeni `Mac*` uygulamasında aynı görsel kaliteyi, yerli (*nat
 - [ ] **İsimlendirme:** `Mac*` adı GitHub, App Store ve web'de çakışmasız doğrulandı; Bundle ID `com.ygercan.mac<name>`, MIT lisansı, public repo.
 - [ ] **Platform & Derleme:** Minimum `macOS 15.0 (Sequoia)`, CI runner `macos-26` (Xcode 26+ SDK); varsayılan Universal Binary (Apple Silicon'a özel donanım hariç).
 - [ ] **Tasarım:** `#available(macOS 26.0, *)` Liquid Glass (`glassEffect` / `ConcentricRectangle`) + `macOS 15` `.ultraThinMaterial` / `.continuous` fallback; hibrit vurgu rengi; Light/Dark/Clear/Tinted ve erişilebilirlik uyumu; `SF Pro` + `.monospacedDigit()` + tek renkli `SF Symbols`.
-- [ ] **UX:** Hibrit menü çubuğu düzeni (basit -> klasik menü, ayarlı -> `280–300pt` popover kart); onboarding'de isteğe bağlı `Launch at Login` (varsayılan kapalı); `⌘,`, `⌘Q`, `Esc`; global kısayollarda >= 2 modifier + tuş.
+- [ ] **UX:** Hibrit menü çubuğu düzeni (basit -> klasik menü, ayarlı -> `280–300pt` popover kart); Ayarlar penceresi: `NavigationSplitView` sol kategori sidebar'ı + sağ `.formStyle(.grouped)` detay (üstte sekme yok); onboarding'de isteğe bağlı `Launch at Login` (varsayılan kapalı); `⌘,`, `⌘Q`, `Esc`; global kısayollarda >= 2 modifier + tuş.
 - [ ] **Mimari & Test:** SwiftPM `<App>Core` (saf Swift) + `<App>` (`System/`, `Coordinator/`, `UI/`); sıfır 3. parti bağımlılık hedefi; CI'da zorunlu `swift test`.
 - [ ] **Gizlilik & Güvenlik:** Sıfır telemetri; manuel `"Check for Updates…"` (`HEAD /releases/latest` + SemVer) + varsayılan kapalı haftalık otomatik kontrol; şeffaf TCC onboarding + *"Just updated?"* notu; fail-safe geri yükleme.
 - [ ] **Yayın & Tap:** `ci.yml` + `release.yml` (`.dmg`, `.zip`, `.sha256` + `HOMEBREW_TAP_TOKEN` varsa otomatik tap güncellemesi); `ygercan/homebrew-tap` içinde `depends_on macos: :sequoia`, `livecheck`, `postflight_steps`, `zap`, gerekirse `unsigned_accessibility` ve katalog tablosu satırı.
@@ -180,3 +191,4 @@ Bu manifesto, her yeni `Mac*` uygulamasında aynı görsel kaliteyi, yerli (*nat
 - **2026-12-19 — `Homebrew` ve Gatekeeper Standardı:** `ygercan/homebrew-tap` üzerinde Homebrew 6/7 uyumlu `postflight_steps`, `livecheck` ve symbol `depends_on macos:` standardı doğrulandı (`MacCleanLock` + `MacFold`, sıfır uyarı).
 - **2026-12-19 — `MacCleanLock` v1.0.1:** API limitsiz `HEAD /releases/latest` güncelleme kontrolü eklendi ve gerçek MacBook'ta doğrulandı.
 - **2026-12-19 — Manifesto v1.0 Kesinleşti (Bölüm 1–6):** Liquid Glass + `macOS 15+` / `macos-26` SDK, hibrit renk & menü çubuğu düzeni, onboarding `Launch at Login`, şablondan başlayıp 3+ araçta `MacKit`'e geçiş, sıfır 3. parti bağımlılık + CI `swift test`, varsayılan sıfır arka plan ağı + opt-in haftalık `HEAD` kontrolü, Universal Binary (gerektiğinde `arm64`-only), `HOMEBREW_TAP_TOKEN` otomatik tap güncellemesi ve İngilizce ana dil standartları kilitlendi. İkon standardı (Bölüm 7) şimdilik esnek bırakıldı.
+- **2026-12-19 — Manifesto v1.1 (Sidebar Ayarlar & Ürün Ailesi Yol Haritası):** Ayarlar pencereleri için üstte sekmeli veya tek sütun uzun form yerine macOS Sistem Ayarları tarzı **sol kategori sidebar'ı (`NavigationSplitView`) + sağ `.formStyle(.grouped)` detay** standardı eklendi; bağımsız uygulamalar + ileride (3–4+ olgun araç ve Developer ID sonrası) ücretsiz merkezi Hub / esnek (ücretsiz veya tek seferlik) vizyonu ve `"MacKit"` adının piyasadaki çakışmalar nedeniyle geçici çalışma adı olduğu kaydedildi.
