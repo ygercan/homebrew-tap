@@ -1,6 +1,6 @@
 # ygercan macOS Araçları Kataloğu (Homebrew Tap)
 
-Aynı tasarım, kod ve paketleme standardını paylaşan açık kaynak macOS araçları için merkezi Homebrew Cask deposu.
+Aynı tasarım, kod ve paketleme standardını paylaşan açık kaynak macOS araçları için merkezi Homebrew Cask deposu. Tüm araçların tasarım, kod, gizlilik ve dağıtım kuralları için: [MANIFESTO.md](MANIFESTO.md).
 
 ## Araçlar
 
