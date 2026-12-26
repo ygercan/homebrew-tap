@@ -1,6 +1,6 @@
 cask "mackeyroll" do
-  version "1.0.0"
-  sha256 "f73efb8ee2ead347e4f0ce6c01a6cc620ed551677dbd52d300807d424201c9b2"
+  version "1.0.1"
+  sha256 "46366fd1adabbde6fdcf12f28d574217a7b011740f0ff5ce30963e1c2d0cc798"
 
   url "https://github.com/ygercan/MacKeyRoll/releases/download/v#{version}/MacKeyRoll-v#{version}.zip"
   name "MacKeyRoll"
